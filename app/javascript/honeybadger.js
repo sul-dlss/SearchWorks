@@ -36,5 +36,7 @@ export function configureHoneybadgerFilters(honeybadger = globalThis.Honeybadger
 
   honeybadger.beforeNotify((notice) => {
     if (ignoreHoneybadgerNotice(notice)) return false
+
+    notice.context = { ...notice.context, ...globalThis.searchworksFrontendErrorContext?.() }
   })
 }

@@ -122,3 +122,20 @@ test("registers the notice filter with Honeybadger", () => {
   }), false)
   assert.equal(filter({ name: "TypeError", message: "Something broke" }), undefined)
 })
+
+test("adds the frontend error context to reported notices", () => {
+  let filter
+  const honeybadger = { beforeNotify(callback) { filter = callback } }
+  globalThis.searchworksFrontendErrorContext = () => ({ asset_revision: "abc123" })
+
+  try {
+    configureHoneybadgerFilters(honeybadger)
+
+    const notice = { name: "TypeError", message: "Something broke", context: { user: "x" } }
+    filter(notice)
+
+    assert.deepEqual(notice.context, { user: "x", asset_revision: "abc123" })
+  } finally {
+    delete globalThis.searchworksFrontendErrorContext
+  }
+})
