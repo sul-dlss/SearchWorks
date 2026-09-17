@@ -392,7 +392,8 @@ GEM
     net-ssh (8.2.0)
       logger
       openssl (>= 3.2.0)
-    newrelic_rpm (9.24.0)
+    newrelic_rpm (10.9.1)
+      logger
     nio4r (2.7.5)
     nokogiri (1.19.7)
       mini_portile2 (~> 2.8.2)
@@ -735,7 +736,7 @@ DEPENDENCIES
   listen
   lookbook (>= 2.3.9)
   mysql2
-  newrelic_rpm (~> 9.0)
+  newrelic_rpm (~> 10.0)
   nokogiri (>= 1.7.1)
   oauth2
   okcomputer
