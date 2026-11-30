@@ -75,12 +75,10 @@ Rails.application.routes.draw do
   resources :databases, only: [:index] do
     collection do
       get 'autocomplete'
+      concerns :searchable
+      concerns :range_searchable
     end
-
-    concerns :searchable
-    concerns :range_searchable
   end
-  post 'databases/:id/track' => 'databases#track', as: :track_databases
 
   direct :database_search do |subject|
     { controller: '/catalog', action: 'index', f: { db_az_subject: [subject], format_hsim: ['Database'] } }
