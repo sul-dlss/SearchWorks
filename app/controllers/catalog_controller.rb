@@ -22,6 +22,7 @@ class CatalogController < ApplicationController
 
   include EmailValidation
   include CatalogEmailSending
+  include JsonDocumentResponse
 
   include StanfordWorkFacet
 
@@ -576,13 +577,6 @@ class CatalogController < ApplicationController
   def start_new_search_session?
     super && request.format.html?
   end
-
-  def augment_solr_document_json_response(documents)
-    documents.map do |document|
-      JsonResultsDocumentPresenter.new(document)
-    end
-  end
-  helper_method :augment_solr_document_json_response
 
   def advanced_search_form?(*_args, **_kwargs)
     action_name == 'advanced_search'
