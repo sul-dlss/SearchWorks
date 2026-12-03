@@ -18,6 +18,7 @@ task ci: ['rubocop', 'environment', 'test:prepare'] do
 
   with_solr do
     Rake::Task["searchworks:fixtures"].invoke
-    Rake::Task["spec"].invoke
+    Rake::Task["parallel:setup"].invoke
+    sh 'bin/parallel_rspec'
   end
 end
