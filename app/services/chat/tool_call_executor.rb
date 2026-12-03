@@ -12,7 +12,8 @@ module Chat
       'article_search_tool' => 'Searching articles…',
       'get_catalog_record' => 'Reading the catalog record…',
       'get_article' => 'Reading the article record…',
-      'get_availability' => 'Checking availability…'
+      'get_availability' => 'Checking availability…',
+      'browse_nearby' => 'Browsing nearby on the shelf…'
     }.freeze
 
     def initialize(tool_runner:, source_collection:, result_bounder: ToolResultBounder.new)

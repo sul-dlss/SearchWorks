@@ -35,7 +35,8 @@ module SearchworksMcp
     GET_CATALOG_RECORD = {
       name: "get_catalog_record",
       description: "Retrieve detailed bibliographic metadata for one catalog result. Call this with an id returned by " \
-                   "catalog_search_tool. This retrieves catalog metadata, not the full text of the cataloged work.",
+                   "catalog_search_tool. This retrieves catalog metadata, not the full text of the cataloged work. When " \
+                   "related_lookup is present, follow it to find topically related material shelved nearby.",
       input_schema: {
         properties: {
           id: {
@@ -48,7 +49,7 @@ module SearchworksMcp
         required: ["id"],
         additionalProperties: false
       },
-      output_schema: -> { Schemas.record },
+      output_schema: -> { CatalogRecord.output_schema },
       annotations: READ_ONLY_ANNOTATIONS
     }.freeze
 
@@ -93,7 +94,18 @@ module SearchworksMcp
       annotations: READ_ONLY_ANNOTATIONS
     }.freeze
 
-    ALL = [CATALOG_SEARCH, ARTICLE_SEARCH, GET_CATALOG_RECORD, GET_ARTICLE, GET_AVAILABILITY].freeze
+    BROWSE_NEARBY = {
+      name: "browse_nearby",
+      description: "List catalog records shelved next to a catalog record in call number order, like browsing the " \
+                   "shelf around it. Records near each other in call number order are usually on related topics, so " \
+                   "use this to suggest related materials or explore a subject from a known good item. Call this with " \
+                   "an id returned by catalog_search_tool. Results do not contain availability.",
+      input_schema: BrowseNearby::INPUT_SCHEMA,
+      output_schema: BrowseNearby::OUTPUT_SCHEMA,
+      annotations: READ_ONLY_ANNOTATIONS
+    }.freeze
+
+    ALL = [CATALOG_SEARCH, ARTICLE_SEARCH, GET_CATALOG_RECORD, GET_ARTICLE, GET_AVAILABILITY, BROWSE_NEARBY].freeze
 
     module_function
 
@@ -119,6 +131,7 @@ module SearchworksMcp
                when GET_CATALOG_RECORD[:name] then CatalogRecord.fetch(controller:, **arguments)
                when GET_ARTICLE[:name] then ArticleRecord.fetch(guest: eds_guest, **arguments)
                when GET_AVAILABILITY[:name] then Availability.fetch(controller:, **arguments)
+               when BROWSE_NEARBY[:name] then BrowseNearby.fetch(controller:, **arguments)
                else return ToolResult.failure("Tool not found: #{name}")
                end
 

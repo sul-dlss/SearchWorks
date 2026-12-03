@@ -8,6 +8,11 @@ module SearchworksMcp
     # Keys of a summary_struct/toc_struct entry that hold text
     STRUCT_TEXT_KEYS = %i[fields vernacular unmatched_vernacular].freeze
 
+    def output_schema
+      related_lookup = Schemas::AVAILABILITY_LOOKUP.merge(description: "Present when the record has a call number: how to find topically related material")
+      Schemas.record.deep_merge(properties: { related_lookup: })
+    end
+
     def fetch(id:, controller: nil)
       document = SearchServices.catalog(controller).fetch(id)
       result = {
@@ -16,13 +21,20 @@ module SearchworksMcp
         url: Urls.catalog(document.id),
         metadata: metadata(document)
       }
+      result[:related_lookup] = BrowseNearby.lookup_hint(document) if BrowseNearby.available?(document)
 
-      ToolResult.success(TextFormat.record(result), result)
+      ToolResult.success(text(result), result)
     rescue StandardError => e
       ToolResult.internal_error(e, public_message: "Catalog record retrieval is temporarily unavailable.")
     end
 
     private
+
+    def text(result)
+      text = TextFormat.record(result)
+      text += "\n\nFor topically related material: #{result.dig(:related_lookup, :instruction)}" if result[:related_lookup]
+      text
+    end
 
     def metadata(document)
       {

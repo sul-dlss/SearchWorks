@@ -10,7 +10,7 @@ RSpec.describe Chat::ToolRunner do
   describe '#definitions' do
     it 'offers every SearchWorks MCP tool as an OpenAI-compatible function' do
       expect(runner.definitions.map { |definition| definition.dig(:function, :name) }).to eq(
-        %w[catalog_search_tool article_search_tool get_catalog_record get_article get_availability]
+        %w[catalog_search_tool article_search_tool get_catalog_record get_article get_availability browse_nearby]
       )
     end
 

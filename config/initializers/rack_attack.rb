@@ -97,7 +97,7 @@ if Settings.THROTTLE_TRAFFIC
   Rack::Attack.throttle('mcp/searches/ip', limit: 30, period: 1.minute) do |req|
     next unless req.post? && req.path == '/mcp'
     next unless req.get_header('HTTP_MCP_METHOD') == 'tools/call'
-    next unless req.get_header('HTTP_MCP_NAME').in?(%w[catalog_search_tool article_search_tool get_availability])
+    next unless req.get_header('HTTP_MCP_NAME').in?(%w[catalog_search_tool article_search_tool get_availability browse_nearby])
 
     req.ip
   end

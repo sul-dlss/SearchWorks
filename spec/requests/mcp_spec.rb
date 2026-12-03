@@ -87,7 +87,7 @@ RSpec.describe 'MCP endpoint' do
         expect(first_result.fetch('tools')).to eq(second_result.fetch('tools'))
         tools = first_result.fetch('tools').index_by { |tool| tool.fetch('name') }
         expect(tools.keys).to eq(
-          %w[catalog_search_tool article_search_tool get_catalog_record get_article get_availability]
+          %w[catalog_search_tool article_search_tool get_catalog_record get_article get_availability browse_nearby]
         )
         expect(tools.values).to all(include('annotations' => include('readOnlyHint' => true)))
         expect(tools.values).to all(include('outputSchema' => include('type' => 'object')))

@@ -11,6 +11,11 @@ module SearchworksMcp
       "#{BASE_URL}/view/#{ERB::Util.url_encode(id.to_s)}"
     end
 
+    # The full-page "Browse nearby" shelf view around one of a record's call numbers
+    def browse(id, call_number)
+      "#{BASE_URL}/browse?#{{ start: id.to_s, call_number:, view: 'gallery' }.to_query}"
+    end
+
     def article(id)
       "#{BASE_URL}/articles/#{ERB::Util.url_encode(id.to_s)}"
     end
