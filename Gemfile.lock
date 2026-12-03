@@ -365,7 +365,7 @@ GEM
       marc (~> 1.0)
     marcel (1.2.1)
     matrix (0.4.3)
-    mcp (1.8.0)
+    mcp (1.12.0)
       json_schemer (>= 2.4)
     mini_mime (1.1.5)
     mini_portile2 (2.8.9)
@@ -609,7 +609,7 @@ GEM
       simplecov_json_formatter (~> 0.1)
     simplecov-html (0.13.2)
     simplecov_json_formatter (0.1.4)
-    simpleidn (0.2.3)
+    simpleidn (0.3.0)
     singleton (0.3.0)
     slop (4.10.1)
     snaky_hash (2.0.9)
@@ -744,7 +744,7 @@ DEPENDENCIES
   letter_opener
   listen
   lookbook (>= 2.3.9)
-  mcp (~> 1.8)
+  mcp (~> 1.12)
   mysql2
   newrelic_rpm (~> 10.0)
   nokogiri (>= 1.7.1)
