@@ -46,6 +46,7 @@ RSpec.describe SearchworksMcp::Availability do
 
     before do
       allow(document).to receive(:[]).with(:uuid_ssi).and_return('instance-uuid')
+      allow(document).to receive(:fetch).with(:holdings_library_code_ssim, []).and_return(['SAL3'])
       allow(SearchworksMcp::SearchServices).to receive(:catalog).and_return(search_service)
       allow(LiveLookup).to receive(:new).with('instance-uuid').and_return(live_lookup)
     end
@@ -72,6 +73,24 @@ RSpec.describe SearchworksMcp::Availability do
         'Request: https://host.example.com/requests/new',
         'purl.fdlp.gov: https://purl.fdlp.gov/GPO/LPS59339'
       )
+    end
+
+    context 'when the online link is Stanford-only on an EZproxied host' do
+      let(:online_link) do
+        instance_double(
+          Links::Link, href: 'https://aaarjournal.org/article/1', link_text: 'aaarjournal.org', stanford_only?: true
+        )
+      end
+
+      it 'returns the EZproxy URL, as the web UI does' do
+        result = described_class.fetch(id: '123')
+        proxied = 'https://stanford.idm.oclc.org/login?qurl=https%3A%2F%2Faaarjournal.org%2Farticle%2F1'
+
+        expect(result.dig(:structured_content, :online_sources, 0)).to eq(
+          url: proxied, label: 'aaarjournal.org', stanford_only: true
+        )
+        expect(result[:text]).to include("aaarjournal.org: #{proxied} (Stanford-only)")
+      end
     end
 
     context 'when the location is pageable' do

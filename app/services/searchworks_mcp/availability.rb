@@ -39,7 +39,8 @@ module SearchworksMcp
         next if link.href.blank?
 
         {
-          url: link.href,
+          # Route through EZproxy where applicable, as the web UI does, so off-campus users can authenticate.
+          url: Links::Ezproxy.new(link:, document:).to_proxied_url || link.href,
           label: link.link_text,
           stanford_only: !!link.stanford_only?
         }
