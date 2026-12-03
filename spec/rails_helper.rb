@@ -30,7 +30,8 @@ Capybara.register_driver :headless_chrome do |app|
   Capybara::Selenium::Driver.new(app, browser: :chrome, options: browser_options)
 end
 
-Capybara.default_max_wait_time = ENV["CI"] ? 7 : 3
+# Parallel workers (TEST_ENV_NUMBER is set) compete for CPU, so give them the longer CI wait too.
+Capybara.default_max_wait_time = ENV["CI"] || ENV.key?("TEST_ENV_NUMBER") ? 7 : 3
 
 Capybara.enable_aria_label = true
 

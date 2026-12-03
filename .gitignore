@@ -30,7 +30,7 @@ config/environments/*.local.yml
 
 /.ruby-version
 /.byebug_history
-/spec/examples.txt
+/spec/examples*.txt
 
 /app/assets/builds/*
 !/app/assets/builds/.keep
