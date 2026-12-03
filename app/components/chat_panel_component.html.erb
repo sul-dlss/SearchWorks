@@ -32,12 +32,12 @@
 
   <div class="alert alert-danger mb-0 mt-2" role="alert" data-chat-assistant-target="error" hidden></div>
 
-  <div class="chat-assistant-login" data-chat-assistant-target="login" <%= 'hidden' if logged_in %>>
+  <%= tag.div class: 'chat-assistant-login', data: { chat_assistant_target: 'login' }, hidden: logged_in do %>
     <span>Log in with your SUNet ID to chat with the assistant.</span>
     <%= link_to login_url, class: 'btn btn-primary', data: { turbo: false } do %>
       <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Log in to chat
     <% end %>
-  </div>
+  <% end %>
 
   <% if logged_in %>
     <form class="chat-assistant-form" data-chat-assistant-target="form" data-action="chat-assistant#submit">
