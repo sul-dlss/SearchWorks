@@ -66,3 +66,14 @@ There is one testing task: `rake ci`
 This is intended for running tests against the fixtures in the local index.
 
     $ rake ci
+
+It runs the specs in parallel (see below).
+
+#### Running specs in parallel
+
+Specs can be run in parallel with [parallel_tests](https://github.com/grosser/parallel_tests). Each worker gets its own SQLite database (`db/test2.sqlite3`, etc.) and they share the Solr index. With Solr running and the fixtures indexed:
+
+    $ bin/rake parallel:setup   # once, and again after migrations
+    $ bin/parallel_rspec        # or bin/parallel_rspec spec/features
+
+`bin/parallel_rspec` uses at most 6 workers, because more than that (each running its own headless Chrome) overloads the machine and makes the system specs time out. Set `PARALLEL_TEST_PROCESSORS` to override. Per-file runtimes are recorded in `tmp/parallel_runtime_rspec.log` and used to balance later runs.

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Run the spec suite in parallel. More than ~6 workers (each with its own
+# headless Chrome) overloads the machine and makes system specs flaky, so cap
+# the default at 6. Override with PARALLEL_TEST_PROCESSORS or -n.
+set -e
+cores=$(ruby -retc -e 'print Etc.nprocessors')
+export PARALLEL_TEST_PROCESSORS="${PARALLEL_TEST_PROCESSORS:-$(( cores < 6 ? cores : 6 ))}"
+exec bundle exec parallel_rspec "${@:-spec}"
