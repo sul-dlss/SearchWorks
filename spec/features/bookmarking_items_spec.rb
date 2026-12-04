@@ -97,7 +97,11 @@ RSpec.feature 'Bookmarking Items', :js do
       end
       # Remove the second document from saved records
       within(first('.document:nth-child(2)')) do
-        find('.toggle-bookmark').click
+        # Hover first, like a real pointer would. Otherwise the hover effects (tooltip, icon swap)
+        # kick in during the click itself, and the click doesn't reach the bookmark label.
+        toggle = find('.toggle-bookmark')
+        toggle.hover
+        toggle.click
       end
 
       expect(page).to have_text('Record removed')

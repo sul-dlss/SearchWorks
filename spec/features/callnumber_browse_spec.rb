@@ -16,6 +16,8 @@ RSpec.describe 'Callnumber Browse', :js do
       end
 
       click_button '840.5 .Y18'
+      # The filmstrip is a lazy turbo-frame, so it only loads once it is in the viewport
+      scroll_to find_by_id('callnumber-1'), align: :center
       within '#callnumber-1' do
         expect(page).to have_text '840.5 .Y18'
         expect(page).to have_css '.current-document'
