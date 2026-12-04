@@ -55,6 +55,23 @@ RSpec.describe Eds::Session do
       expect { session.info }.to raise_error(Faraday::ServerError)
     end
 
+    %w[132 135].each do |error_number|
+      it "raises RecordNotFound when EDS can't retrieve the record (error #{error_number})" do
+        stub_request(:post, 'https://eds.example.com/edsapi/rest/Retrieve')
+          .to_return(status: 400, body: { ErrorNumber: error_number }.to_json, headers: { 'Content-Type' => 'application/json' })
+
+        expect { session.retrieve(dbid: 'edsnop', accession_number: 'edsnop.I031211931.00') }
+          .to raise_error(Blacklight::Exceptions::RecordNotFound)
+      end
+    end
+
+    it 're-raises other Retrieve errors as Faraday errors' do
+      stub_request(:post, 'https://eds.example.com/edsapi/rest/Retrieve')
+        .to_return(status: 400, body: { ErrorNumber: '106' }.to_json, headers: { 'Content-Type' => 'application/json' })
+
+      expect { session.retrieve(dbid: 'edsnop', accession_number: 'abc') }.to raise_error(Faraday::BadRequestError)
+    end
+
     it 're-raises search timeouts as Faraday errors' do
       stub_request(:post, 'https://eds.example.com/edsapi/rest/Search').to_timeout
 
