@@ -66,3 +66,127 @@ There is one testing task: `rake ci`
 This is intended for running tests against the fixtures in the local index.
 
     $ rake ci
+
+## MCP Server (Model Context Protocol)
+
+SearchWorks provides an MCP endpoint through the Rails application. Start the server with `bin/rails server`, then configure an HTTP-capable MCP client to use:
+
+```
+POST http://localhost:3000/mcp
+Content-Type: application/json
+```
+
+To list the available tools:
+
+```bash
+curl -X POST http://localhost:3000/mcp \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": "1",
+    "method": "tools/list"
+  }'
+```
+
+To search the catalog:
+
+```bash
+curl -X POST http://localhost:3000/mcp \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": "2",
+    "method": "tools/call",
+    "params": {
+      "name": "catalog_search_tool",
+      "arguments": {
+        "query": "machine learning",
+        "rows": 5
+      }
+    }
+  }'
+```
+
+The endpoint exposes five tools:
+
+- `catalog_search_tool` searches the library catalog.
+- `article_search_tool` searches scholarly articles when EDS is enabled.
+- `get_catalog_record` retrieves detailed metadata for a catalog search result.
+- `get_article` retrieves detailed metadata and an available abstract for an article search result.
+- `get_availability` retrieves current item-level availability with physical library/location details, direct request links, and online source links.
+
+### Using the endpoint with Claude Code
+
+To use a local SearchWorks server with Claude Code, start Rails and add the endpoint:
+
+```bash
+bin/rails server
+claude mcp add --transport http searchworks http://localhost:3000/mcp
+```
+
+Run `/mcp` in Claude Code to verify the connection.
+
+### Using the endpoint with Claude Desktop
+
+To use the endpoint with Claude or Claude Desktop, deploy SearchWorks at a public HTTPS URL, then:
+
+1. Edit `~/Library/Application Support/Claude/claude_desktop_config.json`
+2. Add the endpoint URL to the `claude_desktop_config.json` file:
+   ```json
+   {
+     "mcpServers": {
+       "searchworks-gryphon": {
+         "command": "npx",
+         "args": [
+           "-y", "mcp-remote",
+           "https://gryphon-search.stanford.edu/mcp",
+           "--transport", "http-only"
+         ]
+       }
+     },
+     "preferences": { "...leave your existing preferences block as-is..." }
+   }
+   ```
+
+We can't use "Connectors", yet, because on Team and Enterprise plans, an organization owner must add the connector under **Organization settings > Connectors** before members can enable it.
+
+## Chat assistant
+
+The home page can switch between the search form and an AI chat assistant ("Ask the assistant"). The
+assistant runs the same tools as the MCP server, in-process, with a model served by a
+[LiteLLM proxy](https://docs.litellm.ai/) through its OpenAI-compatible streaming
+`POST /v1/chat/completions` endpoint. It is off unless `Settings.chat.enabled` is true (it is on in
+development and test).
+
+Configure:
+
+- `LITELLM_API_BASE`: proxy API base URL, with or without `/v1`
+- `LITELLM_API_KEY`: proxy master or virtual key
+- `LITELLM_CHAT_MODEL`: the model alias; it must support OpenAI-compatible tool calling and streaming
+- `LITELLM_CHAT_REASONING_EFFORT`: optional, defaults to `low`. Don't use `none` with Gemini on Vertex AI,
+  which rejects the `THINKING_LEVEL_MINIMAL` that LiteLLM maps it to.
+
+The system prompt and the conversation, tool, and output limits are under `config.x.chat` in
+`config/initializers/chat.rb`; the MCP server instructions (`SearchworksMcp::INSTRUCTIONS`) are prepended
+to the prompt. Sending a message requires login (see "Logging in" above). Article tools query EDS as a
+guest unless the user is on campus or Stanford-affiliated, as the articles UI does. When
+`THROTTLE_TRAFFIC` is on, `Settings.chat.throttle` limits turns per user.
+
+Conversations are held in the browser's `sessionStorage` and are not stored by Rails. Each turn logs
+`request.litellm`, `start.mcp_tool`, and `call.mcp_tool` events with the question's tool inputs and token
+usage, correlated by request ID but without user identity.
+
+### Chat quality evaluations
+
+`bin/rails chat:evaluate` asks the questions in `lib/chat_evaluation/chat_evaluations.yml` in-process,
+against the catalog, EDS, and FOLIO of the environment it runs in, and has an independent LiteLLM model
+judge each answer against a reference answer and rubric. Cases can also require citations of returned
+records, and require or forbid particular tools. Ordinary test runs make no network requests.
+
+```sh
+LITELLM_EVAL_MODEL=claude-sonnet-5 bin/rails chat:evaluate
+```
+
+Useful overrides: `CHAT_EVAL_CASE` (one case ID), `CHAT_EVAL_RUNS` (attempts per case, default 1),
+`CHAT_EVAL_PASS_RATE` (default 1.0), `CHAT_EVAL_MIN_SCORE` (default 0.8), and `CHAT_EVAL_REPORT` (report
+path; otherwise under `tmp/chat_evaluations`).
