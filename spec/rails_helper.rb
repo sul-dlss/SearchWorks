@@ -24,6 +24,8 @@ Capybara.register_driver :headless_chrome do |app|
     opts.args << '--headless'
     opts.args << '--disable-gpu'
     opts.args << '--window-size=1000,700'
+    # Disables Bootstrap's smooth scrolling, so elements aren't moving when clicked
+    opts.args << '--force-prefers-reduced-motion'
   end
   Capybara::Selenium::Driver.new(app, browser: :chrome, options: browser_options)
 end
