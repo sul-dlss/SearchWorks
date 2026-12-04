@@ -6,6 +6,11 @@ module Eds
   # We are wrapping this class so that we can easily instantiate a session object
   # without having to pass in all the session options every time (which is very versbose).
   class Session # rubocop:disable Metrics/ClassLength
+    # EDS error numbers for a record that doesn't exist (e.g. a bot-generated id):
+    #   132: Record not found
+    #   135: DbId not in profile
+    RECORD_NOT_FOUND_ERRORS = %w[132 135].freeze
+
     attr_reader :eds_params
 
     def initialize(session_token: nil, **kwargs)
@@ -18,7 +23,13 @@ module Eds
     end
 
     def retrieve(dbid:, accession_number:, highlight: nil, ebook: 'ebook-pdf')
-      response = post('/edsapi/rest/Retrieve', { DbId: dbid, An: accession_number, HighlightTerms: highlight, EbookPreferredFormat: ebook }).body
+      response = begin
+        post('/edsapi/rest/Retrieve', { DbId: dbid, An: accession_number, HighlightTerms: highlight, EbookPreferredFormat: ebook }).body
+      rescue Faraday::BadRequestError => e
+        raise Blacklight::Exceptions::RecordNotFound, "#{dbid}__#{accession_number}" if eds_error_code(e).in?(RECORD_NOT_FOUND_ERRORS)
+
+        raise
+      end
       record = response['Record'] if response.is_a?(Hash)
 
       exports = begin
