@@ -20,10 +20,11 @@ class ArticlesController < ApplicationController
   end
 
   bot_challenge only: :index
-  # Real users open the email form in a Blacklight modal (an XHR request). Bots have been
-  # requesting /articles/email?id=... directly from residential IPs, which costs us an EDS
-  # session + fetch on every request, so challenge any non-modal request for the form.
-  bot_challenge only: :email, unless: -> { request.xhr? }
+  # Real users only open the email and citation forms in a Blacklight modal (an XHR request).
+  # Bots have been requesting /articles/email?id=... and /articles/:id/citation directly from
+  # residential IPs, which costs us an EDS session + fetch on every request, so challenge any
+  # non-modal request for them.
+  bot_challenge only: %i[email citation], unless: -> { request.xhr? }
 
   rescue_from 'Faraday::Error' do |exception|
     raise ActionController::RoutingError, 'Not Found' if params[:action] == 'show'
