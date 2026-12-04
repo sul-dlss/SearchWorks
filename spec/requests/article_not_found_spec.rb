@@ -14,4 +14,10 @@ RSpec.describe 'Requesting an article EDS does not have' do
 
     expect(response).to have_http_status(:not_found)
   end
+
+  it 'responds to the citation modal with a 404' do
+    get '/articles/edsgpr__edsgpr.ocn797190808/citation', xhr: true
+
+    expect(response).to have_http_status(:not_found)
+  end
 end
