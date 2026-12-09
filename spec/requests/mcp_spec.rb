@@ -94,10 +94,11 @@ RSpec.describe 'MCP endpoint' do
         expect(tools.values).to all(include('inputSchema' => include('additionalProperties' => false)))
         catalog_schema = tools.fetch('catalog_search_tool').fetch('inputSchema')
         expect(catalog_schema.fetch('required')).to eq(['query'])
-        expect(catalog_schema.dig('properties', 'rows')).not_to have_key('default')
+        expect(catalog_schema.dig('properties', 'rows')).to include('maximum' => 100)
+        expect(catalog_schema.dig('properties', 'page')).to include('minimum' => 1)
         catalog_result = tools.fetch('catalog_search_tool').dig('outputSchema', 'properties', 'results', 'items')
         expect(catalog_result.dig('properties', 'availability_lookup', 'description')).to include('Required follow-up')
-        expect(catalog_result.fetch('required')).to include('availability_lookup')
+        expect(catalog_result.fetch('required')).not_to include('availability_lookup')
         request_url = tools.fetch('get_availability').dig(
           'outputSchema', 'properties', 'availability', 'items', 'properties', 'request_url'
         )
@@ -224,7 +225,7 @@ RSpec.describe 'MCP endpoint' do
         expect(result.dig('content', 0, 'text')).to include('No results found')
         expect(JSON.parse(result.dig('content', 1, 'text'))).to eq(result.fetch('structuredContent'))
         expect(result.fetch('structuredContent')).to include(
-          'query' => 'Balloon madness', 'search_field' => 'title', 'filters' => {}, 'results' => [],
+          'query' => 'Balloon madness', 'search_field' => 'title', 'filters' => {}, 'results' => [], 'page' => 1,
           'search_url' => 'https://searchworks.stanford.edu/?q=Balloon+madness&search_field=search_title'
         )
       end

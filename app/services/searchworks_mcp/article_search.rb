@@ -35,11 +35,6 @@ module SearchworksMcp
           description: "The field to search in (defaults to all_fields)",
           enum: %w[all_fields title author subject]
         },
-        rows: {
-          type: "integer",
-          description: "Number of results to return (defaults to 10, max 20)",
-          minimum: 1, maximum: 20
-        },
         start_year: {
           type: "integer",
           description: "Only return articles published in or after this year",
@@ -59,21 +54,21 @@ module SearchworksMcp
         },
         full_text_only: { type: "boolean", description: "Only return articles with direct access to full text (defaults to false)" },
         peer_reviewed_only: { type: "boolean", description: "Only return scholarly and peer-reviewed articles (defaults to false)" }
-      },
+      }.merge(Paging::INPUT_PROPERTIES),
       required: ["query"],
       additionalProperties: false
     }.freeze
 
-    def search(query:, search_field: "all_fields", rows: 10, start_year: nil, end_year: nil, source_type: nil, # rubocop:disable Metrics/ParameterLists
+    def search(query:, search_field: "all_fields", rows: Paging::DEFAULT_ROWS, page: 1, start_year: nil, end_year: nil, source_type: nil, # rubocop:disable Metrics/ParameterLists
                full_text_only: false, peer_reviewed_only: false, guest: true)
       return ToolResult.failure(DISABLED_MESSAGE, error: "EDS not enabled") unless Settings.EDS_ENABLED
 
       filters = applied_filters(start_year:, end_year:, source_type:, full_text_only:, peer_reviewed_only:)
-      params = search_params(query, search_field, rows, filters)
+      params = search_params(query, search_field, filters).merge(per_page: Paging.rows(rows), page: Paging.page(page))
       response = run_search(params, guest:)
-      unfiltered = run_search(params.except(:f, :range).merge(per_page: 1), guest:) if filters.any? && response.total.zero?
-      ArticleResults.format(response:, query:, search_field:, filters:, search_url: Urls.article_search(params.except(:per_page)),
-                            unfiltered_response: unfiltered)
+      unfiltered = run_search(params.except(:f, :range, :page).merge(per_page: 1), guest:) if filters.any? && response.total.zero?
+      ArticleResults.format(response:, query:, search_field:, filters:, page: params[:page], rows: params[:per_page],
+                            search_url: Urls.article_search(params.except(:per_page, :page)), unfiltered_response: unfiltered)
     rescue StandardError => e
       ToolResult.internal_error(e, public_message: "Article search is temporarily unavailable.")
     end
@@ -94,12 +89,11 @@ module SearchworksMcp
       }.compact
     end
 
-    def search_params(query, search_field, rows, filters)
+    # Eds::SearchBuilder reads per_page (not rows) for ResultsPerPage, so callers add per_page and page.
+    def search_params(query, search_field, filters)
       params = {
         q: query,
-        search_field: SEARCH_FIELDS.fetch(search_field, "search"),
-        # Eds::SearchBuilder reads per_page (not rows) for ResultsPerPage
-        per_page: rows.to_i.clamp(1, 20)
+        search_field: SEARCH_FIELDS.fetch(search_field, "search")
       }
       facet_filters = facet_filter_params(filters)
       params[:f] = facet_filters if facet_filters.any?

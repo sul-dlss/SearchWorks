@@ -14,7 +14,8 @@ module SearchworksMcp
       name: "catalog_search_tool",
       description: "Search the Stanford library catalog for books, journals as cataloged publications, databases, " \
                    "media, archival collections, maps, and other library materials. Use article_search_tool instead " \
-                   "for individual articles. Results do not contain current availability. Each result includes a " \
+                   "for individual articles. Results are paged; use rows and page to retrieve a complete list. Results do " \
+                   "not contain current availability. When a search has 20 or fewer results, each result includes a " \
                    "required availability_lookup; follow it before presenting that record to the user.",
       input_schema: -> { CatalogSearch.build_input_schema },
       output_schema: -> { Schemas.catalog_search },
@@ -75,8 +76,9 @@ module SearchworksMcp
 
     GET_AVAILABILITY = {
       name: "get_availability",
-      description: "Retrieve availability, physical location, call numbers, request URLs, and online source links. Always call this for a single " \
-                   "result or the result selected from a short catalog search result list. If the response includes request_url, present it as a " \
+      description: "Retrieve availability, physical location, call numbers, request URLs, and online source links. Call this for a single " \
+                   "result or the result selected from a search with 20 or fewer results, and for any item whose availability the user " \
+                   "asks about. Do not call it for every result of a longer list. If the response includes request_url, present it as a " \
                    "direct link so the user can request the material. Include each item's call_number with its location so the user can find it on " \
                    "the shelf. For records with many items, such as serials, too_many_items is true and no items are listed; direct the user to url.",
       input_schema: {

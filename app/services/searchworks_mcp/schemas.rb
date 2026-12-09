@@ -15,7 +15,7 @@ module SearchworksMcp
 
     AVAILABILITY_LOOKUP = {
       type: "object",
-      description: "Required follow-up for current availability, physical location, and request links",
+      description: "Required follow-up for availability, location, and request links; only when there are 20 or fewer results",
       properties: {
         tool: { type: "string" },
         id: { type: "string" },
@@ -35,7 +35,7 @@ module SearchworksMcp
         },
         availability_lookup: AVAILABILITY_LOOKUP
       ),
-      required: SEARCH_RESULT[:required] + %w[availability_lookup]
+      required: SEARCH_RESULT[:required]
     }.freeze
 
     AVAILABILITY_ITEM = {
@@ -84,13 +84,13 @@ module SearchworksMcp
           query: { type: "string" },
           search_field: { type: "string" },
           filters: { type: "object" },
-          total: { type: "integer" },
+          total: { type: "integer" }, **Paging::OUTPUT_PROPERTIES,
           search_url: { type: "string", description: "SearchWorks results page listing every result for this search" },
           results: { type: "array", items: CATALOG_SEARCH_RESULT },
           facets: { type: "object" },
           without_filters: WITHOUT_FILTERS
         },
-        required: %w[query search_field filters total search_url results facets]
+        required: %w[query search_field filters total page total_pages search_url results facets]
       }
     end
 
@@ -100,14 +100,14 @@ module SearchworksMcp
           query: { type: "string" },
           search_field: { type: "string" },
           filters: { type: "object" },
-          total: { type: "integer" },
+          total: { type: "integer" }, **Paging::OUTPUT_PROPERTIES,
           search_url: { type: "string", description: "SearchWorks results page listing every result for this search" },
           results: { type: "array", items: SEARCH_RESULT },
           facets: { type: "object" },
           without_filters: WITHOUT_FILTERS,
           warnings: { type: "array", items: { type: "string" }, description: "Filters that EDS ignored" }
         },
-        required: %w[query search_field filters total search_url results facets]
+        required: %w[query search_field filters total page total_pages search_url results facets]
       }
     end
 

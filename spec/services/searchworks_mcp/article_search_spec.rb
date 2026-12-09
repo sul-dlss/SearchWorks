@@ -21,10 +21,22 @@ RSpec.describe SearchworksMcp::ArticleSearch do
         .with(anything, hash_including(per_page: 5, q: 'climate', search_field: 'search'), anything)
     end
 
-    it 'caps the page size at 20' do
-      described_class.search(query: 'climate', rows: 100)
+    it 'defaults to the first page of 20 results' do
+      described_class.search(query: 'climate')
 
-      expect(Eds::SearchService).to have_received(:new).with(anything, hash_including(per_page: 20), anything)
+      expect(Eds::SearchService).to have_received(:new).with(anything, hash_including(per_page: 20, page: 1), anything)
+    end
+
+    it 'passes the requested page to EDS' do
+      described_class.search(query: 'climate', rows: 100, page: 3)
+
+      expect(Eds::SearchService).to have_received(:new).with(anything, hash_including(per_page: 100, page: 3), anything)
+    end
+
+    it 'caps the page size at 100' do
+      described_class.search(query: 'climate', rows: 500)
+
+      expect(Eds::SearchService).to have_received(:new).with(anything, hash_including(per_page: 100), anything)
     end
 
     it 'does not apply any limiters by default' do

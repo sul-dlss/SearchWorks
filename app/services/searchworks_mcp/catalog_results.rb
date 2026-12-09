@@ -5,7 +5,10 @@ module SearchworksMcp
   module CatalogResults
     extend self
 
-    AVAILABILITY_FOLLOW_UP_LIMIT = 5
+    # Searches with more results than this are treated as list requests: clients look up availability only
+    # for items the user asks about, rather than for each result.
+    AVAILABILITY_RESULT_LIMIT = 20
+    ON_REQUEST_AVAILABILITY = "\n\nAvailability: Call get_availability only for a particular item whose availability the user asks about."
     # Users find longer result lists easier to scan as a table
     TABLE_DISPLAY_THRESHOLD = 3
     HIGHLIGHT_FIELDS = %w[all_search vern_all_search].freeze
@@ -13,18 +16,21 @@ module SearchworksMcp
     # Number of values per facet requested from Solr (see CatalogSearch#facet_params)
     FACET_VALUE_LIMIT = 10
 
-    def format(response:, query:, search_field:, filters:, config:, search_url:, unfiltered_response: nil) # rubocop:disable Metrics/ParameterLists
-      results = Array(response.documents).map { |document| format_document(document) }
+    def format(response:, query:, search_field:, filters:, config:, page:, rows:, search_url:, unfiltered_response: nil) # rubocop:disable Metrics/ParameterLists
+      lookup_availability = response.total <= AVAILABILITY_RESULT_LIMIT
+      results = Array(response.documents).map { |document| format_document(document, lookup_availability:) }
       facets = extract_facets(response, config)
       without_filters = unfiltered_summary(unfiltered_response, config)
 
       ToolResult.success(
-        result_text(response.total, query, filters, results, facets, search_url) + unfiltered_text(without_filters),
+        result_text(response.total, query, filters, results, facets, search_url, page:, rows:) + unfiltered_text(without_filters),
         {
           query: query,
           search_field: search_field,
           filters: filters,
           total: response.total,
+          page: page,
+          total_pages: Paging.total_pages(response.total, rows),
           search_url: search_url,
           results: results,
           facets: facets,
@@ -35,7 +41,7 @@ module SearchworksMcp
 
     private
 
-    def format_document(document)
+    def format_document(document, lookup_availability:)
       id = document.id || document["id"]
       {
         id: id,
@@ -47,12 +53,16 @@ module SearchworksMcp
         library: TextFormat.first_value(document, ["library"]),
         call_number: TextFormat.first_value(document, ["callnum_display"]),
         matched_text: matched_text(document).presence,
-        availability_lookup: {
-          tool: "get_availability",
-          id: id,
-          instruction: "Call get_availability with this id before presenting this record to the user."
-        }
+        availability_lookup: (availability_lookup(id) if lookup_availability)
       }.compact
+    end
+
+    def availability_lookup(id)
+      {
+        tool: "get_availability",
+        id: id,
+        instruction: "Call get_availability with this id before presenting this record to the user."
+      }
     end
 
     def matched_text(document)
@@ -105,13 +115,13 @@ module SearchworksMcp
         "#{TextFormat.facet_list(summary[:facets])}"
     end
 
-    def result_text(total, query, filters, results, facets, search_url) # rubocop:disable Metrics/ParameterLists
+    def result_text(total, query, filters, results, facets, search_url, page:, rows:) # rubocop:disable Metrics/ParameterLists
       filter_text = filter_text(filters)
       return "No results found for query: #{query}#{filter_text}" if results.empty?
 
-      "Found #{total} results#{filter_text} (showing #{results.length}). " \
+      "Found #{total} results#{filter_text}. #{Paging.summary(total:, page:, rows:, shown: results.length)} " \
         "#{TextFormat.full_results_link(total, search_url)}\n\n" \
-        "#{formatted_results(results)}#{TextFormat.facets(facets)}#{display_hint(results)}#{availability_follow_up(results)}"
+        "#{formatted_results(results)}#{TextFormat.facets(facets)}#{display_hint(results)}#{availability_follow_up(total, results)}"
     end
 
     def display_hint(results)
@@ -142,8 +152,8 @@ module SearchworksMcp
       end.join("\n\n")
     end
 
-    def availability_follow_up(results)
-      return "" if results.empty? || results.length > AVAILABILITY_FOLLOW_UP_LIMIT
+    def availability_follow_up(total, results)
+      return ON_REQUEST_AVAILABILITY if total > AVAILABILITY_RESULT_LIMIT
 
       case results.length
       when 1

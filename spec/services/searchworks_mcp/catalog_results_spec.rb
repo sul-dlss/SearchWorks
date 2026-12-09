@@ -6,9 +6,9 @@ RSpec.describe SearchworksMcp::CatalogResults do
   let(:config) { Struct.new(:facet_fields).new({}) }
   let(:search_url) { 'https://searchworks.stanford.edu/?q=physics&search_field=search' }
 
-  def format(documents)
-    response = Struct.new(:documents, :total, :facet_fields).new(documents, documents.length, {})
-    described_class.format(response:, query: 'physics', search_field: 'all_fields', filters: {}, config:, search_url:)
+  def format(documents, total: documents.length, page: 1, rows: 20)
+    response = Struct.new(:documents, :total, :facet_fields).new(documents, total, {})
+    described_class.format(response:, query: 'physics', search_field: 'all_fields', filters: {}, config:, page:, rows:, search_url:)
   end
 
   it 'requires an availability lookup when exactly one result is returned' do
@@ -34,10 +34,37 @@ RSpec.describe SearchworksMcp::CatalogResults do
     )
   end
 
-  it 'does not add the directive to a longer result list' do
-    documents = Array.new(6) { |index| SolrDocument.new(id: index.to_s, title_display: "Book #{index}") }
+  it 'requires availability lookups when the search has 20 results' do
+    documents = Array.new(20) { |index| SolrDocument.new(id: index.to_s, title_display: "Book #{index}") }
+    result = format(documents)
 
-    expect(format(documents)[:text]).not_to include('Required next step')
+    expect(result[:text]).to include('Required next step')
+    expect(result.dig(:structured_content, :results)).to all(have_key(:availability_lookup))
+  end
+
+  it 'asks for availability only on request when the search has more than 20 results' do
+    documents = Array.new(20) { |index| SolrDocument.new(id: index.to_s, title_display: "Book #{index}") }
+    result = format(documents, total: 21)
+
+    expect(result[:text]).not_to include('Required next step')
+    expect(result[:text]).to include('Call get_availability only for a particular item whose availability the user asks about')
+    expect(result.dig(:structured_content, :results).flat_map(&:keys)).not_to include(:availability_lookup)
+  end
+
+  it 'reports the page and how to get the next one' do
+    documents = Array.new(100) { |index| SolrDocument.new(id: index.to_s, title_display: "Book #{index}") }
+    result = format(documents, total: 240, page: 2, rows: 100)
+
+    expect(result[:structured_content]).to include(page: 2, total_pages: 3)
+    expect(result[:text]).to include('Showing results 101-200 of 240 (page 2 of 3). Call this tool again with page: 3 for more.')
+  end
+
+  it 'does not offer another page on the last page' do
+    documents = Array.new(40) { |index| SolrDocument.new(id: index.to_s, title_display: "Book #{index}") }
+    result = format(documents, total: 240, page: 3, rows: 100)
+
+    expect(result[:text]).to include('Showing results 201-240 of 240 (page 3 of 3).')
+    expect(result[:text]).not_to include('Call this tool again')
   end
 
   it 'links to the SearchWorks results page listing every result' do
@@ -91,7 +118,8 @@ RSpec.describe SearchworksMcp::CatalogResults do
     it 'reports results and facets without filters when filters remove every result' do
       unfiltered = Struct.new(:documents, :total, :facet_fields).new([], 2994, { 'format_hsim' => ['Object', 2900, 'Book', 40] })
       result = described_class.format(response: response_with([], {}), query: 'board games', search_field: 'all_fields',
-                                      filters: { 'format' => 'Equipment' }, config:, search_url:, unfiltered_response: unfiltered)
+                                      filters: { 'format' => 'Equipment' }, config:, page: 1, rows: 20, search_url:,
+                                      unfiltered_response: unfiltered)
 
       expect(result.dig(:structured_content, :without_filters)).to eq(
         total: 2994,
@@ -102,7 +130,7 @@ RSpec.describe SearchworksMcp::CatalogResults do
 
     it 'omits the unfiltered summary when there is no fallback search' do
       result = described_class.format(response: response_with([], {}), query: 'board games', search_field: 'all_fields',
-                                      filters: {}, config:, search_url:)
+                                      filters: {}, config:, page: 1, rows: 20, search_url:)
 
       expect(result[:structured_content]).not_to have_key(:without_filters)
     end

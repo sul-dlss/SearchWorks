@@ -55,14 +55,8 @@ module SearchworksMcp
           type: "string",
           description: "The field to search in (defaults to all_fields)",
           enum: SEARCH_FIELDS.keys
-        },
-        rows: {
-          type: "integer",
-          description: "Number of results to return (defaults to 10, max 20)",
-          minimum: 1,
-          maximum: 20
         }
-      }
+      }.merge(Paging::INPUT_PROPERTIES)
       facet_properties = filter_facets(CatalogController.blacklight_config).to_h do |name, facet|
         description = FILTER_DESCRIPTIONS.fetch(name) { "Filter by #{facet.label.downcase}" }
         [name, { type: "string", description: description, maxLength: MAX_FILTER_VALUE_LENGTH }]
@@ -72,9 +66,9 @@ module SearchworksMcp
       { properties: properties, required: ["query"], additionalProperties: false }
     end
 
-    def search(query:, search_field: "all_fields", rows: 10, filters: {}, controller: nil)
+    def search(query:, search_field: "all_fields", rows: Paging::DEFAULT_ROWS, page: 1, filters: {}, controller: nil) # rubocop:disable Metrics/ParameterLists
       config = CatalogController.blacklight_config
-      params = search_params(query, search_field, rows, filters, config)
+      params = search_params(query, search_field, filters, config).merge(rows: Paging.rows(rows), page: Paging.page(page))
       response = run_search(params, config, controller)
       unfiltered_response = unfiltered_search(response, params, config, controller)
 
@@ -84,7 +78,9 @@ module SearchworksMcp
         search_field: search_field,
         filters: filters || {},
         config: config,
-        search_url: Urls.catalog_search(params.except(:rows)),
+        page: params[:page],
+        rows: params[:rows],
+        search_url: Urls.catalog_search(params.except(:rows, :page)),
         unfiltered_response: unfiltered_response
       )
     rescue StandardError => e
@@ -124,7 +120,7 @@ module SearchworksMcp
     def unfiltered_search(response, params, config, controller)
       return unless params[:f].present? && response.total.zero?
 
-      run_search(params.except(:f).merge(rows: 0), config, controller)
+      run_search(params.except(:f, :page).merge(rows: 0), config, controller)
     end
 
     def usable_facet?(config)
@@ -145,11 +141,10 @@ module SearchworksMcp
       }
     end
 
-    def search_params(query, search_field, rows, filters, config)
+    def search_params(query, search_field, filters, config)
       {
         q: query,
-        search_field: SEARCH_FIELDS.fetch(search_field, "search"),
-        rows: [rows, 20].min
+        search_field: SEARCH_FIELDS.fetch(search_field, "search")
       }.tap do |params|
         params[:f] = mapped_filters(filters, config) if filters.present?
       end

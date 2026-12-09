@@ -11,9 +11,12 @@ module SearchworksMcp
                  "asks for both. Use catalog_search_tool for books, journals as whole publications, databases, " \
                  "media, archives, maps, and other catalog materials. Use article_search_tool for individual " \
                  "scholarly, journal, or newspaper articles. Use get_catalog_record or get_article only when " \
-                 "detailed metadata is needed. Whenever catalog_search_tool returns exactly one result or you " \
-                 "select a specific result from a result set, you must call get_availability with that result's " \
-                 "id before answering, even if the user did not ask about availability. Cite the canonical " \
+                 "detailed metadata is needed. When a catalog search has 20 or fewer results and it returns exactly " \
+                 "one result or you select a specific result, you must call get_availability with that result's " \
+                 "id before answering, even if the user did not ask about availability. For longer result lists, " \
+                 "call get_availability only for items whose availability the user asks about. When the user wants " \
+                 "a complete list, page through the results with rows and page instead of telling the user how to " \
+                 "search. Cite the canonical " \
                  "SearchWorks URL returned by tools. When availability includes a request_url, present that " \
                  "direct link to the user so they can request the material."
 
