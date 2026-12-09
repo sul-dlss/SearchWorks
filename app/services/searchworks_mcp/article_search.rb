@@ -72,7 +72,8 @@ module SearchworksMcp
       params = search_params(query, search_field, rows, filters)
       response = run_search(params, guest:)
       unfiltered = run_search(params.except(:f, :range).merge(per_page: 1), guest:) if filters.any? && response.total.zero?
-      ArticleResults.format(response:, query:, search_field:, filters:, unfiltered_response: unfiltered)
+      ArticleResults.format(response:, query:, search_field:, filters:, search_url: Urls.article_search(params.except(:per_page)),
+                            unfiltered_response: unfiltered)
     rescue StandardError => e
       ToolResult.internal_error(e, public_message: "Article search is temporarily unavailable.")
     end

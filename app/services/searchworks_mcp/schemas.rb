@@ -85,11 +85,12 @@ module SearchworksMcp
           search_field: { type: "string" },
           filters: { type: "object" },
           total: { type: "integer" },
+          search_url: { type: "string", description: "SearchWorks results page listing every result for this search" },
           results: { type: "array", items: CATALOG_SEARCH_RESULT },
           facets: { type: "object" },
           without_filters: WITHOUT_FILTERS
         },
-        required: %w[query search_field filters total results facets]
+        required: %w[query search_field filters total search_url results facets]
       }
     end
 
@@ -100,12 +101,13 @@ module SearchworksMcp
           search_field: { type: "string" },
           filters: { type: "object" },
           total: { type: "integer" },
+          search_url: { type: "string", description: "SearchWorks results page listing every result for this search" },
           results: { type: "array", items: SEARCH_RESULT },
           facets: { type: "object" },
           without_filters: WITHOUT_FILTERS,
           warnings: { type: "array", items: { type: "string" }, description: "Filters that EDS ignored" }
         },
-        required: %w[query search_field filters total results facets]
+        required: %w[query search_field filters total search_url results facets]
       }
     end
 

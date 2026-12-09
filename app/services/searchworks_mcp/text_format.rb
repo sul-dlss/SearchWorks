@@ -24,6 +24,12 @@ module SearchworksMcp
       lines.join("\n")
     end
 
+    # Points the client at the SearchWorks results page, so users who want every result get a link to it
+    # rather than instructions for recreating the search.
+    def full_results_link(total, search_url)
+      "All #{total} results in SearchWorks: #{search_url} (give the user this link when they want the full list)"
+    end
+
     def facets(facets)
       return "" if facets.empty?
 

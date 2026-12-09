@@ -4,10 +4,11 @@ require 'rails_helper'
 
 RSpec.describe SearchworksMcp::CatalogResults do
   let(:config) { Struct.new(:facet_fields).new({}) }
+  let(:search_url) { 'https://searchworks.stanford.edu/?q=physics&search_field=search' }
 
   def format(documents)
     response = Struct.new(:documents, :total, :facet_fields).new(documents, documents.length, {})
-    described_class.format(response:, query: 'physics', search_field: 'all_fields', filters: {}, config:)
+    described_class.format(response:, query: 'physics', search_field: 'all_fields', filters: {}, config:, search_url:)
   end
 
   it 'requires an availability lookup when exactly one result is returned' do
@@ -37,6 +38,13 @@ RSpec.describe SearchworksMcp::CatalogResults do
     documents = Array.new(6) { |index| SolrDocument.new(id: index.to_s, title_display: "Book #{index}") }
 
     expect(format(documents)[:text]).not_to include('Required next step')
+  end
+
+  it 'links to the SearchWorks results page listing every result' do
+    result = format([SolrDocument.new(id: '123', title_display: 'A book')])
+
+    expect(result.dig(:structured_content, :search_url)).to eq search_url
+    expect(result[:text]).to include("All 1 results in SearchWorks: #{search_url}")
   end
 
   it 'suggests a table when there are more than three results' do
@@ -83,7 +91,7 @@ RSpec.describe SearchworksMcp::CatalogResults do
     it 'reports results and facets without filters when filters remove every result' do
       unfiltered = Struct.new(:documents, :total, :facet_fields).new([], 2994, { 'format_hsim' => ['Object', 2900, 'Book', 40] })
       result = described_class.format(response: response_with([], {}), query: 'board games', search_field: 'all_fields',
-                                      filters: { 'format' => 'Equipment' }, config:, unfiltered_response: unfiltered)
+                                      filters: { 'format' => 'Equipment' }, config:, search_url:, unfiltered_response: unfiltered)
 
       expect(result.dig(:structured_content, :without_filters)).to eq(
         total: 2994,
@@ -94,7 +102,7 @@ RSpec.describe SearchworksMcp::CatalogResults do
 
     it 'omits the unfiltered summary when there is no fallback search' do
       result = described_class.format(response: response_with([], {}), query: 'board games', search_field: 'all_fields',
-                                      filters: {}, config:)
+                                      filters: {}, config:, search_url:)
 
       expect(result[:structured_content]).not_to have_key(:without_filters)
     end

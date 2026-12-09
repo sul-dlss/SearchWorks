@@ -138,6 +138,25 @@ RSpec.describe SearchworksMcp::ArticleSearch do
       end
     end
 
+    context 'with results' do
+      let(:response) do
+        instance_double(Eds::Response, documents: [EdsDocument.new('id' => 'abc', 'eds_title' => 'Warming')], total: 240, aggregations: {})
+      end
+
+      it 'links to the SearchWorks articles results page for the same search' do
+        result = described_class.search(query: 'climate change', rows: 5, peer_reviewed_only: true, start_year: 2010)
+
+        params = {
+          q: 'climate change', search_field: 'search',
+          f: { 'eds_search_limiters_facet' => [described_class::PEER_REVIEWED_LIMITER] },
+          range: { pub_year_tisim: { begin: '2010', end: (Time.zone.now.year + 1).to_s } }
+        }
+        url = "https://searchworks.stanford.edu/articles?#{params.to_query}"
+        expect(result.dig(:structured_content, :search_url)).to eq url
+        expect(result[:text]).to include("All 240 results in SearchWorks: #{url}")
+      end
+    end
+
     it 'does not run a fallback search when no filters were applied' do
       result = described_class.search(query: 'climate')
 

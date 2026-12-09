@@ -224,7 +224,8 @@ RSpec.describe 'MCP endpoint' do
         expect(result.dig('content', 0, 'text')).to include('No results found')
         expect(JSON.parse(result.dig('content', 1, 'text'))).to eq(result.fetch('structuredContent'))
         expect(result.fetch('structuredContent')).to include(
-          'query' => 'Balloon madness', 'search_field' => 'title', 'filters' => {}, 'results' => []
+          'query' => 'Balloon madness', 'search_field' => 'title', 'filters' => {}, 'results' => [],
+          'search_url' => 'https://searchworks.stanford.edu/?q=Balloon+madness&search_field=search_title'
         )
       end
 

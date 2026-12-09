@@ -84,6 +84,7 @@ module SearchworksMcp
         search_field: search_field,
         filters: filters || {},
         config: config,
+        search_url: Urls.catalog_search(params.except(:rows)),
         unfiltered_response: unfiltered_response
       )
     rescue StandardError => e

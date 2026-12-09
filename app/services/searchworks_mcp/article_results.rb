@@ -10,12 +10,12 @@ module SearchworksMcp
     FACETS = { "source_type" => { label: "Source type", eds_id: "SourceType" } }.freeze
     FACET_VALUE_LIMIT = 10
 
-    def format(response:, query:, search_field:, filters:, unfiltered_response: nil)
+    def format(response:, query:, search_field:, filters:, search_url:, unfiltered_response: nil) # rubocop:disable Metrics/ParameterLists
       results = Array(response.documents).map { |document| format_document(document) }
       facets = extract_facets(response)
       without_filters = unfiltered_summary(unfiltered_response)
       warnings = filter_warnings(response, filters)
-      text = result_text(response.total, query, filters, results) + TextFormat.facets(facets) + unfiltered_text(without_filters)
+      text = result_text(response.total, query, filters, results, search_url) + TextFormat.facets(facets) + unfiltered_text(without_filters)
 
       ToolResult.success(
         warning_text(warnings) + text,
@@ -24,6 +24,7 @@ module SearchworksMcp
           search_field: search_field,
           filters: filters,
           total: response.total,
+          search_url: search_url,
           results: results,
           facets: facets,
           without_filters: without_filters,
@@ -88,11 +89,12 @@ module SearchworksMcp
       }.compact
     end
 
-    def result_text(total, query, filters, results)
+    def result_text(total, query, filters, results, search_url)
       filter_text = filters.any? ? " with filters (#{filters.map { |key, value| "#{key}: #{value}" }.join(', ')})" : ""
       return "No articles found for query: #{query}#{filter_text}" if results.empty?
 
-      "Found #{total} articles#{filter_text} (showing #{results.length}):\n\n#{formatted_results(results)}"
+      "Found #{total} articles#{filter_text} (showing #{results.length}). #{TextFormat.full_results_link(total, search_url)}" \
+        "\n\n#{formatted_results(results)}"
     end
 
     def unfiltered_text(summary)

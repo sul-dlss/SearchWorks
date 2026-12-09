@@ -13,18 +13,19 @@ module SearchworksMcp
     # Number of values per facet requested from Solr (see CatalogSearch#facet_params)
     FACET_VALUE_LIMIT = 10
 
-    def format(response:, query:, search_field:, filters:, config:, unfiltered_response: nil) # rubocop:disable Metrics/ParameterLists
+    def format(response:, query:, search_field:, filters:, config:, search_url:, unfiltered_response: nil) # rubocop:disable Metrics/ParameterLists
       results = Array(response.documents).map { |document| format_document(document) }
       facets = extract_facets(response, config)
       without_filters = unfiltered_summary(unfiltered_response, config)
 
       ToolResult.success(
-        result_text(response.total, query, filters, results, facets) + unfiltered_text(without_filters),
+        result_text(response.total, query, filters, results, facets, search_url) + unfiltered_text(without_filters),
         {
           query: query,
           search_field: search_field,
           filters: filters,
           total: response.total,
+          search_url: search_url,
           results: results,
           facets: facets,
           without_filters: without_filters
@@ -104,11 +105,12 @@ module SearchworksMcp
         "#{TextFormat.facet_list(summary[:facets])}"
     end
 
-    def result_text(total, query, filters, results, facets)
+    def result_text(total, query, filters, results, facets, search_url) # rubocop:disable Metrics/ParameterLists
       filter_text = filter_text(filters)
       return "No results found for query: #{query}#{filter_text}" if results.empty?
 
-      "Found #{total} results#{filter_text} (showing #{results.length}):\n\n" \
+      "Found #{total} results#{filter_text} (showing #{results.length}). " \
+        "#{TextFormat.full_results_link(total, search_url)}\n\n" \
         "#{formatted_results(results)}#{TextFormat.facets(facets)}#{display_hint(results)}#{availability_follow_up(results)}"
     end
 
