@@ -962,6 +962,7 @@ research.emporis.com
 research.ibfd.org
 reviews.spiedigitallibrary.org
 revista-iberoamericana.pitt.edu
+revues.droz.org
 rgs-ibg.onlinelibrary.wiley.com
 rh.ucpress.edu
 rhizome.org
