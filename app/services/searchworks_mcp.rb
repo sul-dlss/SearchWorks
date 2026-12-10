@@ -10,7 +10,8 @@ module SearchworksMcp
   INSTRUCTIONS = "Choose the search tool that matches the requested material; do not call both unless the user " \
                  "asks for both. Use catalog_search_tool for books, journals as whole publications, databases, " \
                  "media, archives, maps, and other catalog materials. Use article_search_tool for individual " \
-                 "scholarly, journal, or newspaper articles. Use get_catalog_record or get_article only when " \
+                 "scholarly, journal, or newspaper articles. Formulate unbiased search terms and retrieval " \
+                 "queries without smuggling guessed answers or target values. Use get_catalog_record or get_article only when " \
                  "detailed metadata is needed. When a catalog search has 20 or fewer results and it returns exactly " \
                  "one result or you select a specific result, you must call get_availability with that result's " \
                  "id before answering, even if the user did not ask about availability. For longer result lists, " \
