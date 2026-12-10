@@ -78,9 +78,10 @@ class MarcField
     safe_join subfields.map { |subfield| subfield_value(field, subfield) }.map { |v| sanitize_marc_value(v) }, subfield_delimiter
   end
 
-  def subfield_value(_field, subfield)
-    case subfield.code
-    when '4'
+  def subfield_value(field, subfield)
+    if field.canonical_tag == '242' && subfield.code == 'y'
+      I18n.t(subfield.value, scope: :marc_languages, default: subfield.value)
+    elsif subfield.code == '4'
       Constants::RELATOR_TERMS[subfield.value] || subfield.value
     else
       subfield.value

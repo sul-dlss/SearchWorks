@@ -82,6 +82,25 @@ RSpec.describe MarcField do
         expect(subject.values.first).to be_html_safe
       end
     end
+
+    context 'with MARC 242' do
+      let(:tags) { %w[242] }
+      let(:marc) do
+        <<-JSON
+          {
+            "leader": "          22        4500",
+            "fields": [
+              { "242": { "ind1": "", "ind2": "", "subfields": [ { "y": "ile" } ] } }
+            ]
+          }
+        JSON
+      end
+
+      it 'translates the language code' do
+        expect(subject.values).to eq ["Interlingue"]
+        expect(subject.values.first).to be_html_safe
+      end
+    end
   end
 
   describe '#to_partial_path' do
