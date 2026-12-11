@@ -106,6 +106,26 @@
     }
   },
   {
+    "id": "70b85f94-e08d-4d5e-b07d-5eb536cbea72",
+    "name": "2-week ILL",
+    "metadata": {
+      "createdDate": "2026-12-10T17:36:41.452+00:00",
+      "createdByUserId": "e252d213-8a69-4d26-9826-7de8c943a121",
+      "updatedDate": "2026-12-10T17:36:41.452+00:00",
+      "updatedByUserId": "e252d213-8a69-4d26-9826-7de8c943a121"
+    }
+  },
+  {
+    "id": "71abcd20-3b4f-466c-8967-ea5f3875d489",
+    "name": "3-week ILL",
+    "metadata": {
+      "createdDate": "2026-12-10T17:36:52.006+00:00",
+      "createdByUserId": "e252d213-8a69-4d26-9826-7de8c943a121",
+      "updatedDate": "2026-12-10T17:36:52.006+00:00",
+      "updatedByUserId": "e252d213-8a69-4d26-9826-7de8c943a121"
+    }
+  },
+  {
     "id": "780ecc50-56f7-46d7-a7f0-88a62c2a09c6",
     "name": "7-day reserve",
     "metadata": {
@@ -171,6 +191,16 @@
       "createdByUserId": "58d0aaf6-dcda-4d5e-92da-012e6b7dd766",
       "updatedDate": "2023-08-10T18:44:47.398+00:00",
       "updatedByUserId": "58d0aaf6-dcda-4d5e-92da-012e6b7dd766"
+    }
+  },
+  {
+    "id": "c0cef3cc-e73c-4c9f-b969-7dd5bb96d5c6",
+    "name": "6-week ILL",
+    "metadata": {
+      "createdDate": "2026-12-10T17:37:00.961+00:00",
+      "createdByUserId": "e252d213-8a69-4d26-9826-7de8c943a121",
+      "updatedDate": "2026-12-10T17:37:00.961+00:00",
+      "updatedByUserId": "e252d213-8a69-4d26-9826-7de8c943a121"
     }
   },
   {
