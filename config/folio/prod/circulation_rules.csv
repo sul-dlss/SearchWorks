@@ -191,7 +191,10 @@ any,book,,,,HILA,,No loan,Allow hold/recall,Default notice,3.00/21.00 recall ove
 ,,16-week ILL,,,,SUL-ILLIAD,16week-norenew-7daygrace,Allow paging,Default notice,No fines,$100 lost fee
 ,,12-week ILL,,,,SUL-ILLIAD,12week-norenew-7daygrace,Allow paging,Default notice,No fines,$100 lost fee
 ,,8-week ILL,,,,SUL-ILLIAD,8week-norenew-7daygrace,Allow paging,Default notice,No fines,$100 lost fee
+,,6-week ILL,,,,SUL-ILLIAD,6week-norenew-7daygrace,Allow paging,Default notice,No fines,$100 lost fee
 ,,4-week ILL,,,,SUL-ILLIAD,4week-norenew-7daygrace,Allow paging,Default notice,No fines,$100 lost fee
+,,3-week ILL,,,,SUL-ILLIAD,3week-norenew-7daygrace,Allow paging,Default notice,No fines,$100 lost fee
+,,2-week ILL,,,,SUL-ILLIAD,2week-norenew-7daygrace,Allow paging,Default notice,No fines,$100 lost fee
 ,periodical,,,,SCIENCE,SCI-REF or SCI-RETIRED-REF,No loan,No requests allowed,Default notice,No fines,$400 lost fee
 ,any,,,,,EDU-PROCESSING or GRE-PROCESSING or GRE-TECH-PROCESSOR or SAL3-GOOGLE-SCANNING or SUL-PAGEABLE-LOC,No loan,Allow paging/hold,Default notice,No fines,$250 lost fee
 ,any,,,,,SUL-TS-PROCESSING,No loan,Allow All,Default notice,No fines,$250 lost fee

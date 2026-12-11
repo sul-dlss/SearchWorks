@@ -283,6 +283,31 @@
     }
   },
   {
+    "id": "2f0d43ba-d23a-4792-983f-94fa32e783f1",
+    "name": "6week-norenew-7daygrace",
+    "description": "Loan policy for ILL materials loaned to Stanford users for 6 weeks",
+    "loanable": true,
+    "loansPolicy": {
+      "profileId": "Rolling",
+      "period": {
+        "duration": 6,
+        "intervalId": "Weeks"
+      },
+      "closedLibraryDueDateManagementId": "CURRENT_DUE_DATE",
+      "gracePeriod": {
+        "duration": 7,
+        "intervalId": "Days"
+      }
+    },
+    "renewable": false,
+    "metadata": {
+      "createdDate": "2026-12-10T17:39:21.871+00:00",
+      "createdByUserId": "e252d213-8a69-4d26-9826-7de8c943a121",
+      "updatedDate": "2026-12-10T21:07:23.030+00:00",
+      "updatedByUserId": "e252d213-8a69-4d26-9826-7de8c943a121"
+    }
+  },
+  {
     "id": "32872e02-34b2-49b2-b0dd-d3684c5bf246",
     "name": "7day-1renew-3daygrace",
     "description": "Loan policy for Media items",
@@ -678,6 +703,31 @@
       "createdDate": "2026-05-29T20:18:11.068+00:00",
       "createdByUserId": "e252d213-8a69-4d26-9826-7de8c943a121",
       "updatedDate": "2026-05-29T20:18:11.068+00:00",
+      "updatedByUserId": "e252d213-8a69-4d26-9826-7de8c943a121"
+    }
+  },
+  {
+    "id": "6973c2ce-29d8-4105-bccf-b1297891725f",
+    "name": "2week-norenew-7daygrace",
+    "description": "Loan policy for ILL materials loaned to Stanford users for 2 weeks",
+    "loanable": true,
+    "loansPolicy": {
+      "profileId": "Rolling",
+      "period": {
+        "duration": 2,
+        "intervalId": "Weeks"
+      },
+      "closedLibraryDueDateManagementId": "CURRENT_DUE_DATE",
+      "gracePeriod": {
+        "duration": 7,
+        "intervalId": "Days"
+      }
+    },
+    "renewable": false,
+    "metadata": {
+      "createdDate": "2026-12-10T17:38:25.588+00:00",
+      "createdByUserId": "e252d213-8a69-4d26-9826-7de8c943a121",
+      "updatedDate": "2026-12-10T21:06:07.207+00:00",
       "updatedByUserId": "e252d213-8a69-4d26-9826-7de8c943a121"
     }
   },
@@ -1095,6 +1145,31 @@
       "createdByUserId": "58d0aaf6-dcda-4d5e-92da-012e6b7dd766",
       "updatedDate": "2026-07-15T17:30:30.018+00:00",
       "updatedByUserId": "611ed598-2be4-41f1-a241-2f30a362dca9"
+    }
+  },
+  {
+    "id": "840afc47-d970-4d24-8530-c05cedffa364",
+    "name": "3week-norenew-7daygrace",
+    "description": "Loan policy for ILL materials loaned to Stanford users for 2 weeks",
+    "loanable": true,
+    "loansPolicy": {
+      "profileId": "Rolling",
+      "period": {
+        "duration": 3,
+        "intervalId": "Weeks"
+      },
+      "closedLibraryDueDateManagementId": "CURRENT_DUE_DATE",
+      "gracePeriod": {
+        "duration": 7,
+        "intervalId": "Days"
+      }
+    },
+    "renewable": false,
+    "metadata": {
+      "createdDate": "2026-12-10T17:38:53.199+00:00",
+      "createdByUserId": "e252d213-8a69-4d26-9826-7de8c943a121",
+      "updatedDate": "2026-12-10T21:06:53.432+00:00",
+      "updatedByUserId": "e252d213-8a69-4d26-9826-7de8c943a121"
     }
   },
   {
