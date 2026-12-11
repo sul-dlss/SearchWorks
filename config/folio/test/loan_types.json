@@ -20,6 +20,16 @@
     }
   },
   {
+    "id": "23fa3daa-bb7c-4445-ad57-664751c84d95",
+    "name": "3-week ILL",
+    "metadata": {
+      "createdDate": "2026-12-10T22:09:18.788+00:00",
+      "createdByUserId": "e252d213-8a69-4d26-9826-7de8c943a121",
+      "updatedDate": "2026-12-10T22:09:18.788+00:00",
+      "updatedByUserId": "e252d213-8a69-4d26-9826-7de8c943a121"
+    }
+  },
+  {
     "id": "2b94c631-fca9-4892-a730-03ee529ffe27",
     "name": "Can circulate",
     "metadata": {
@@ -53,6 +63,16 @@
       "createdByUserId": "58d0aaf6-dcda-4d5e-92da-012e6b7dd766",
       "updatedDate": "2023-08-10T18:44:47.231+00:00",
       "updatedByUserId": "58d0aaf6-dcda-4d5e-92da-012e6b7dd766"
+    }
+  },
+  {
+    "id": "40ed009d-1b63-43e6-9c55-3252adefefdc",
+    "name": "2-week ILL",
+    "metadata": {
+      "createdDate": "2026-12-10T22:09:05.552+00:00",
+      "createdByUserId": "e252d213-8a69-4d26-9826-7de8c943a121",
+      "updatedDate": "2026-12-10T22:09:05.552+00:00",
+      "updatedByUserId": "e252d213-8a69-4d26-9826-7de8c943a121"
     }
   },
   {
@@ -161,6 +181,16 @@
       "createdByUserId": "58d0aaf6-dcda-4d5e-92da-012e6b7dd766",
       "updatedDate": "2023-08-10T18:44:48.634+00:00",
       "updatedByUserId": "58d0aaf6-dcda-4d5e-92da-012e6b7dd766"
+    }
+  },
+  {
+    "id": "bee137aa-687d-4bef-9336-d2c82cfde609",
+    "name": "6-week ILL",
+    "metadata": {
+      "createdDate": "2026-12-10T22:09:28.609+00:00",
+      "createdByUserId": "e252d213-8a69-4d26-9826-7de8c943a121",
+      "updatedDate": "2026-12-10T22:09:28.609+00:00",
+      "updatedByUserId": "e252d213-8a69-4d26-9826-7de8c943a121"
     }
   },
   {
