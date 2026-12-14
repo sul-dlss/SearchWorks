@@ -449,7 +449,7 @@ gateway.proquest.com
 gb.oversea.cnki.net
 gca.eastview.com
 gcfs.ucpress.edu
-gcs.plus.oriprobe.com
+gcs.oriprobe.com
 gdc.gale.com
 gdc.galegroup.com
 geea.geoscienceworld.org
