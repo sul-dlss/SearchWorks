@@ -7,7 +7,7 @@
     <%= thumbnail %>
   </div>
   <div class="caption">
-    <% # header bar for doc items in index view gallery %>
+    <%# header bar for doc items in index view gallery %>
     <div class="documentHeader">
       <h3 class="index_title mb-0">
         <span class="truncate-2">
@@ -23,7 +23,7 @@
           <% end %>
         <% elsif document.cocina? %>
           Stanford Digital Repository
-        <% elsif document.preferred_online_links.present?  %>
+        <% elsif document.preferred_online_links.present? %>
           <%= document.eresources_library_display_name || 'Stanford Libraries' %>
         <% end %>
       </div>
@@ -35,7 +35,7 @@
         <% end %>
       </div>
     </div>
-  <% # bookmark functions for items/docs and preview button %>
+  <%# bookmark functions for items/docs and preview button %>
   <div class="gallery-buttons d-flex justify-content-end align-items-center gap-1">
     <%= render Searchworks4::GalleryCardPreviewButtonComponent.new(document_id: document.id) %>
     <%= actions %>

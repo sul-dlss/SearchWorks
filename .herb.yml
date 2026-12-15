@@ -1,0 +1,7 @@
+linter:
+  enabled: true
+  rules:
+    erb-no-instance-variables-in-partials:
+      enabled: false
+    html-require-script-nonce:
+      enabled: false

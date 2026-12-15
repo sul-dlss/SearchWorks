@@ -39,14 +39,14 @@
   <% end %>
 <% end %>
 
-<% summaries.each do |summary|%>
+<% summaries.each do |summary| %>
   <%= render Searchworks4::MetadataFieldLayoutComponent.new(classes: 'my-2 dl-text') do |component| %>
     <% component.with_label { summary[:label] || 'Summary' } %>
     <% summary.fetch(:fields, []).each do |field| %>
       <% component.with_value data: { controller: 'long-text', 'long-text-truncate-class': 'truncate-5'} do %>
         <div data-long-text-target="text">
           <%= render_struct_field_data document, field[:field] %>
-          <%= "<br/>#{field[:vernacular]}".html_safe unless field[:vernacular].nil? %>
+          <%= "<br/>#{field[:vernacular]}".html_safe unless field[:vernacular].nil? %> <%# herb:disable erb-no-unsafe-raw %>
           <%= "<br/>".html_safe if field != summary[:fields].last %>
         </div>
       <% end %>
@@ -54,7 +54,7 @@
     <% if summary[:unmatched_vernacular].present? %>
       <% component.with_value data: { controller: 'long-text', 'long-text-truncate-class': 'truncate-5'} do %>
         <div data-long-text-target="text">
-          <%= summary[:unmatched_vernacular].join("<br/>").html_safe %>
+          <%= summary[:unmatched_vernacular].join("<br/>").html_safe %> <%# herb:disable erb-no-unsafe-raw %>
         </div>
       <% end %>
     <% end %>

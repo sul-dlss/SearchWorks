@@ -2,10 +2,10 @@
   <% component.with_title { presenter.heading } %>
   <% component.with_header do %>
     <% if presenter.vernacular_title.present? %>
-      <p class='vernacular-title h2 fw-normal mt-3'><%= presenter.vernacular_title %></p>
+      <p class="vernacular-title h2 fw-normal mt-3"><%= presenter.vernacular_title %></p>
     <% end %>
 
-    <div class='upper-record-metadata mb-4 mb-lg-5'>
+    <div class="upper-record-metadata mb-4 mb-lg-5">
       <div><%= helpers.render_resource_icon presenter.formats %> <%= presenter.document_format %></div>
     </div>
   <% end %>

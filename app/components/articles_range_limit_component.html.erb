@@ -17,8 +17,7 @@
               date_range.begin,
               min: date_range.min_year,
               max: date_range.max_year,
-              class: "form-control form-control-sm range_begin")
-              %>
+              class: "form-control form-control-sm range_begin") %>
         </div>
         <div class="d-flex flex-column ml-1 ms-1">
           <%= label_tag("range[#{@facet_field.key}][end]", t("blacklight.range_limit.range_end_short"), class: 'text-muted small mb-1') %>
@@ -26,8 +25,7 @@
               date_range.end,
               min: date_range.min_year,
               max: date_range.max_year,
-              class: "form-control form-control-sm range_end")
-              %>
+              class: "form-control form-control-sm range_end") %>
         </div>
       </div>
       <div class="d-flex justify-content-end mt-2">

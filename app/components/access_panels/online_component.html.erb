@@ -1,4 +1,4 @@
-<% # NOTE: this is hidden if there are no links, but google_cover_image_controller.js may unhide it %>
+<%# NOTE: this is hidden if there are no links, but google_cover_image_controller.js may unhide it %>
 <%= tag.div class: "panel-online mb-3", hidden: !links.any? do %>
   <%= render @layout.new do |component| %>
     <% component.with_title(classes: 'h4') do %>
@@ -28,4 +28,4 @@
       </div>
     <% end if links.any? && display_connection_problem_links? %>
   <% end %>
-<% end%>
+<% end %>

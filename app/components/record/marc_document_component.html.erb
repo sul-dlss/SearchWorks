@@ -3,10 +3,10 @@
   <% component.with_title { presenter.heading } %>
   <% component.with_header do %>
     <% if presenter.vernacular_title.present? %>
-      <p class='vernacular-title h2 fw-normal mt-3'><%= presenter.vernacular_title %></p>
+      <p class="vernacular-title h2 fw-normal mt-3"><%= presenter.vernacular_title %></p>
     <% end %>
 
-    <div class='upper-record-metadata mb-4 mb-lg-5'>
+    <div class="upper-record-metadata mb-4 mb-lg-5">
       <div>
         <span class="me-1 align-text-bottom"><%= helpers.render_resource_icon presenter.formats %></span><%= presenter.document_format %>
         <% if presenter.document_format.present? && document.marc_field('3003abcefg').values.any? %>&mdash;<% end %> <%= safe_join(document.marc_field('3003abcefg').values, ' ').presence %>
@@ -21,7 +21,7 @@
         </dl>
       <% end %>
 
-      <div class='mt-3'>
+      <div class="mt-3">
         <%= render Record::MarcContentAdviceComponent.new(document: document) %>
       </div>
     </div>
@@ -39,7 +39,7 @@
             when document.druid
               render Record::Item::EmbedComponent.new(druid: document.druid)
             end %>
-        <% end%>
+        <% end %>
       </div>
     <% end %>
   <% end %>
@@ -84,10 +84,10 @@
       <%= render_if_present document.subjects('655') %>
       <%= render_if_present document.subjects('690') %>
 
-      <%= render Searchworks4::MetadataFieldLayoutComponent.new do |component| %>
-        <% component.with_label { 'Database topics' } %>
+      <%= render Searchworks4::MetadataFieldLayoutComponent.new do |field| %>
+        <% field.with_label { 'Database topics' } %>
         <% document.db_az_subject.each do |subject| %>
-          <% component.with_value { link_to(subject, database_search_path(subject)) } %>
+          <% field.with_value { link_to(subject, database_search_path(subject)) } %>
         <% end %>
       <% end %>
     <% end %>
@@ -103,8 +103,7 @@
         :awards, :bound_with_note,
         :linked_related_works, :added_entry, :hierarchical_place_name, 753, 754, :linked_serials, :local_subjects, 796, 797, 798, 799,
         :isbn, :issn, :doi, '028', 222
-        ]
-      %>
+        ] %>
 
       <% fields.each do |tag| %>
         <%= render_if_present document.marc_field(tag) %>

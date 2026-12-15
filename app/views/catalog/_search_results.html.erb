@@ -92,13 +92,13 @@
         </div>
       </div>
       <div data-inline-turnstile-target="challenge"></div>
-      <% # container for all documents in index list view -%>
+      <%# container for all documents in index list view -%>
       <div id="documents" class="documents-<%= document_index_view_type %>">
         <%= render view_config.document_component.with_collection(@response.documents.map { |document| document_presenter(document) }, counter_offset: document_counter_with_offset(-1)) %>
       </div>
       <%= render 'results_pagination' %>
     </div>
-    <aside class="col-xxl-3 d-xxl-block <%= database_aside ? 'offcanvas-xxl offcanvas-bottom popular-databases' : 'd-none'  %>" tabindex="-1" id="offcanvasResponsive" aria-labelledby="offcanvasResponsiveLabel">
+    <aside class="col-xxl-3 d-xxl-block <%= database_aside ? 'offcanvas-xxl offcanvas-bottom popular-databases' : 'd-none' %>" tabindex="-1" id="offcanvasResponsive" aria-labelledby="offcanvasResponsiveLabel">
       <div data-responsive-aside-target="responsive">
       </div>
       <%= content_for(:additional_aside_content) %>

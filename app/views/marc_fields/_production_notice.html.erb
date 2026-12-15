@@ -1,7 +1,7 @@
 <% production_notice.values&.each do |label,values| %>
   <%= render Searchworks4::MetadataFieldLayoutComponent.new do |component| %>
     <% component.with_label { label } %>
-    <% values.each do |v|%>
+    <% values.each do |v| %>
       <% component.with_value { auto_link(v) } %>
     <% end %>
   <% end %>

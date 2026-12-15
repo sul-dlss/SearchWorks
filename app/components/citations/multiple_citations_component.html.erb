@@ -66,7 +66,7 @@
           <% cite = helpers.auto_link citation_for_format(citations_for_document, format) %>
           <%= cite.presence || '<i>Citation unavailable</i>'.html_safe %>
           <% if !preferred_or_unavailable_citations_only? && preferred_citation_only?(citations_for_document) %>
-            <i><%= "(Preferred citation / #{t format, scope: 'searchworks.citations.styles'} unavailable)" %></i>
+            <i>(Preferred citation / <%= t format, scope: 'searchworks.citations.styles' %> unavailable)</i>
           <% end %>
         </li>
         <% end %>

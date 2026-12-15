@@ -22,14 +22,14 @@
   </ul>
 <% end %>
 
-<% summaries.each do |summary|%>
+<% summaries.each do |summary| %>
   <% summary.fetch(:fields, []).each do |field| %>
     <%= sanitize helpers.render_struct_field_data document, field[:field] %>
     <% unless field[:vernacular].nil? %>
-      <br /><%= sanitize field[:vernacular] %>
+      <br><%= sanitize field[:vernacular] %>
     <% end %>
     <% if field != summary[:fields].last %>
-      <br />
+      <br>
     <% end %>
   <% end %>
   <%= safe_join summary[:unmatched_vernacular], "<br/>" if summary[:unmatched_vernacular].present? %>

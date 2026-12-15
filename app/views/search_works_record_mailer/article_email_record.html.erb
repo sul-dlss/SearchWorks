@@ -8,7 +8,7 @@
         <li>
           <strong><a href="<%= eds_document_url(document, {:only_path => false}.merge(@url_gen_params)) %>"><%= document[:eds_title] if document.eds? %></a></strong>
           <div><%= document[:eds_authors].to_sentence if document[:eds_authors].present? %></div>
-          <div><%= document[:eds_composed_title].html_safe  if document[:eds_composed_title].present? %></div>
+          <div><%= document[:eds_composed_title].html_safe  if document[:eds_composed_title].present? %></div> <%# herb:disable erb-no-unsafe-raw %>
           <% if document.eds_links.any? %>
             <% link = document.eds_links.all.first %>
             <div><a href="<%= link.href %>"><%= link.text %></a></div>

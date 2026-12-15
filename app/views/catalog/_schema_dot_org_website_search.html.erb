@@ -2,10 +2,10 @@
 {
   "@context": "http://schema.org",
   "@type": "WebSite",
-  "url": "<%= root_url %>",
+  "url": <%= raw root_url.to_json %>,
   "potentialAction": {
     "@type": "SearchAction",
-    "target": "<%= search_action_url(q: 'search_term_string').sub('search_term_string', '{search_term_string}') %>",
+    "target": <%= raw search_action_url(q: 'search_term_string').sub('search_term_string', '{search_term_string}').to_json %>,
     "query-input": "required name=search_term_string"
   }
 }

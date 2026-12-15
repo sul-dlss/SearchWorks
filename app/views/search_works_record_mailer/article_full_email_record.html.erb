@@ -17,10 +17,10 @@
       <% if document.preferred_online_links.any? %>
         <h2>Online</h2>
         <% document.preferred_online_links.each do |link| %>
-          <%= render Searchworks4::LinkComponent.new(link: link, document: document) %><br/>
+          <%= render Searchworks4::LinkComponent.new(link: link, document: document) %><br />
         <% end %>
       <% end %>
-      <hr/>
+      <hr />
     <% end %>
   </body>
 </html>
