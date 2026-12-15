@@ -65,6 +65,7 @@ ajas.info
 ajcc.aacnjournals.org
 ajcn.nutrition.org
 ajlmonline.org
+ajlpublishing.org
 ajns.paans.org
 ajod.org
 ajp.mums.ac.ir
@@ -458,7 +459,6 @@ datasets.americasbarometer.org
 daten.digitale-sammlungen.de
 dcc.icgc.org
 dccc.chemnetbase.com
-dcjournal.ca
 dds.crl.edu
 deckerip.com
 deepresearch.amplyfi.com
@@ -1251,7 +1251,6 @@ piracy.ssrc.org
 plantmethods.biomedcentral.com
 play.google.com
 pm.nlx.com
-pmj.bmj.com
 pn.bmj.com
 pneumonia.biomedcentral.com
 poj.peeters-leuven.be
@@ -1306,6 +1305,7 @@ publishing.rcseng.ac.uk
 pubmed.ncbi.nlm.nih.gov
 pubs.acs.org
 pubs.aip.org
+pubs.ams.org
 pubs.asha.org
 pubs.casi.ca
 pubs.ciphi.ca
@@ -1958,7 +1958,6 @@ www.ephysician.ir
 www.epjap.org
 www.eplasty.com
 www.epschinadata.com
-www.epw.in
 www.erudit.org
 www.esaim-cocv.org
 www.esaim-m2an.org
