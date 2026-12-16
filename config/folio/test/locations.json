@@ -12754,6 +12754,29 @@
     }
   },
   {
+    "id": "d203aa19-a450-4b8a-ad3e-00a9b9fa4e0a",
+    "name": "Law Wisdom",
+    "code": "LAW-WISDOM",
+    "discoveryDisplayName": "Ancient wisdom",
+    "isActive": true,
+    "institutionId": "8d433cdd-4e8f-4dc1-aa24-8a4ddb7dc929",
+    "campusId": "7003123d-ef65-45f6-b469-d2b9839e1bb3",
+    "libraryId": "7e4c05e3-1ce6-427d-b9ce-03464245cd78",
+    "details": {},
+    "primaryServicePoint": "ef1ea792-b2bb-49a2-8747-94376b64a74d",
+    "servicePointIds": [
+      "ef1ea792-b2bb-49a2-8747-94376b64a74d"
+    ],
+    "servicePoints": [],
+    "isShadow": false,
+    "metadata": {
+      "createdDate": "2026-12-15T16:18:11.258+00:00",
+      "createdByUserId": "2b28a894-ca80-4662-811a-e8d5c7dd5002",
+      "updatedDate": "2026-12-15T16:18:11.258+00:00",
+      "updatedByUserId": "2b28a894-ca80-4662-811a-e8d5c7dd5002"
+    }
+  },
+  {
     "id": "d25d2cce-aa51-4dcf-bbb9-872d55b2a758",
     "name": "Spec Sal Frecot",
     "code": "SPEC-SAL-FRECOT",
