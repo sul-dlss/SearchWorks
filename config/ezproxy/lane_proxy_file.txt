@@ -113,6 +113,7 @@ app.deweydata.io
 app.gideononline.com
 app.jove.com
 app.knovel.com
+app.kortext.com
 app.simplyanalytics.com
 app.wileydigitalarchives.com
 applied-informatics-j.springeropen.com
@@ -718,6 +719,7 @@ heart.bmj.com
 heartasia.bmj.com
 heartfailure.onlinejacc.org
 hearth.library.cornell.edu
+heinonline.org
 hemonc.mhmedical.com
 hereditasjournal.biomedcentral.com
 herpesviridae.biomedcentral.com
@@ -1194,6 +1196,7 @@ openbioresources.metajnl.com
 openhealthdata.metajnl.com
 openheart.bmj.com
 openhypertensionjournal.com
+openknowledge.worldbank.org
 openlibrary.org
 openres.ersjournals.com
 openscience.bmj.com
