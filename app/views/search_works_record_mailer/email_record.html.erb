@@ -31,7 +31,7 @@
           </div>
           <div>
           <% document.preferred_online_links.each do |link| %>
-            Online: <a href="<%= link.href %>"><%= link.text.html_safe %></a>
+            Online: <a href="<%= link.href %>"><%= link.text.html_safe %></a> <%# herb:disable erb-no-unsafe-raw %>
           <% end %>
           </div>
         </li>

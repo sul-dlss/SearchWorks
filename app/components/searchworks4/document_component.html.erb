@@ -10,12 +10,12 @@
   <%= flag %>
   <%= header %>
   <div class="document-main-section d-flex">
-    <% # header bar for doc items in index view %>
+    <%# header bar for doc items in index view %>
     <div class="col-10 pe-4">
       <div class="documentHeader">
         <h3 class="index_title truncate-2 truncate-md-3 truncate-lg-none">
           <% if counter %>
-            <%=  content_tag :span, class: 'document-counter fw-light' do
+            <%= content_tag :span, class: 'document-counter fw-light' do
             t('blacklight.search.documents.counter', counter:)
           end %>
           <% end %>
@@ -25,7 +25,7 @@
       <div class="results-metadata-sections">
 
         <% if document.vernacular_title.present? %>
-          <div class="truncate-2 truncate-md-3 truncate-lg-none mb-1"><%= document.vernacular_title.html_safe %></div>
+          <div class="truncate-2 truncate-md-3 truncate-lg-none mb-1"><%= document.vernacular_title.html_safe %></div> <%# herb:disable erb-no-unsafe-raw %>
         <% end %>
 
         <%- uniform_title = helpers.get_uniform_title(document) -%>

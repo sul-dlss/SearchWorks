@@ -12,12 +12,12 @@
   <% else %>
     <%= header %>
     <div class="document-main-section d-flex">
-      <% # header bar for doc items in index view %>
+      <%# header bar for doc items in index view %>
       <div class="col-10 pe-4">
         <div class="documentHeader">
           <h3 class="index_title">
             <% if counter %>
-              <%=  content_tag :span, class: 'document-counter fw-light' do
+              <%= content_tag :span, class: 'document-counter fw-light' do
               t('blacklight.search.documents.counter', counter:)
             end %>
             <% end %>
@@ -30,7 +30,7 @@
             <span class="main-title-date"><%= main_title_date %></span>
           </div>
 
-          <ul class='document-metadata results-metadata-section list-unstyled'>
+          <ul class="document-metadata results-metadata-section list-unstyled">
             <% if @document['eds_authors'].present? %>
               <li>
                 <div class="truncate-2">
@@ -61,7 +61,7 @@
                 Available online  <i class="bi bi-forward-fill"></i>
                 </div>
               <% end %>
-              <ul class='document-metadata results-metadata-section list-unstyled mb-0'>
+              <ul class="document-metadata results-metadata-section list-unstyled mb-0">
                 <% if @document.preferred_online_links.any? %>
                   <% @document.preferred_online_links.each do |link| %>
                     <li><%= render Articles::LinkComponent.new(link: link, document: @document) %></li>

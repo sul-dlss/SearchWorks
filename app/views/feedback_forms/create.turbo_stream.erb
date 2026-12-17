@@ -4,14 +4,14 @@
     icon_class =  flash.key?(:error) ? "bi-exclamation-triangle-fill" : "bi-check-circle-fill"
 %>
 
-<%  if params[:form_format] == 'standalone' %>
+<% if params[:form_format] == 'standalone' %>
     <%= turbo_stream.action 'updateOpener', 'toast-text' do %>
-        <i class='<%= "bi #{icon_class} me-2" %>'></i> <%= sanitize message_text %>
+        <i class="bi <%= icon_class %> me-2"></i> <%= sanitize message_text %>
     <% end %>
     <%= turbo_stream.replace 'feedback-form_frame' do %>
         <div class="alert <%= alert_class %> alert-dismissible shadow-sm d-flex align-items-center">
             <div class="text-body">
-                <div><i class='<%= "bi #{icon_class} me-2" %>'></i> <%= sanitize message_text %></div>
+                <div><i class="bi <%= icon_class %> me-2"></i> <%= sanitize message_text %></div>
             </div>
             <button type="button" class="btn-close p-2 mt-1" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
@@ -19,7 +19,7 @@
 <% else %>
     <%= turbo_stream.append 'toast-area' do %>
         <%= render ToastComponent.new do %>
-            <i class='<%= "bi #{icon_class} me-2" %>'></i> <%= sanitize message_text %>
+            <i class="bi <%= icon_class %> me-2"></i> <%= sanitize message_text %>
         <% end %>
     <% end %>
 <% end %>

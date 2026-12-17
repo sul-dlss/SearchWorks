@@ -6,7 +6,7 @@
       <% grouped_by_truncated_callnumbers.keys.each.with_index do |truncated_callnumber, index| %>
         <li class="nav-item" role="presentation">
           <button class="nav-link<%= ' active' if index == 0 %>" id="<%= tab_id_for(truncated_callnumber) %>" data-bs-toggle="tab" data-bs-target="#<%= target_id_for(truncated_callnumber) %>" type="button" role="tab" aria-controls="<%= tab_id_for(truncated_callnumber) %>" aria-selected="<%= index == 0 %>"
-            ><%= truncated_callnumber %></button>
+><%= truncated_callnumber %></button>
         </li>
 
       <% end %>

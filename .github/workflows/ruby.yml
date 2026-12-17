@@ -23,6 +23,8 @@ jobs:
           bundler-cache: true
       - name: Herb analyze
         run: bundle exec herb analyze app
+      - name: Herb lint
+        run: bundle exec herb lint app
       - name: Run tests
         run: bundle exec rake
 

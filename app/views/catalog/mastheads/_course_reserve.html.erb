@@ -8,7 +8,7 @@
       Course reserves <i class="bi bi-chevron-right align-middle"></i> Course(s)
     <% end %>
     <% component.with_search do %>
-      <h2 class="h3"><%= "#{course_info.course_number} -- #{course_info.name}" %></h2>
+      <h2 class="h3"><%= course_info.course_number %> -- <%= course_info.name %></h2>
       <div>Instructor(s): <%= safe_join course_info.instructors, ', ' %></div>
     <% end %>
   <% end %>

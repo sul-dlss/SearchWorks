@@ -1,4 +1,4 @@
-<% # main container for facets/limits menu -%>
+<%# main container for facets/limits menu -%>
 <%= content_tag :div, id: @id, class: container_classes, data: { controller: 'facet-list' } do %>
   <div class="facets-header">
     <%= content_tag :h2, @title, class: header_classes, data: { facet_list_target: 'title' } if @title %>

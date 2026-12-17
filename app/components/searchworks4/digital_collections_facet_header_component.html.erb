@@ -8,7 +8,7 @@
           data: { action: 'facet-checkboxes#toggleCheckbox' },
         ) %>
       <%= link_to(digital_collections_only_path, data: { action: 'facet-checkboxes#toggleLink', turbo: false }, class: 'ms-1') do %>
-        <%= 'Show collections only' %>
+        Show collections only
       <% end %>
     <% end %>
   </div>
@@ -22,7 +22,7 @@
             { data: { action: 'facet-checkboxes#toggleCheckbox' } }
           ) %>
       <%= link_to(digital_all_items_path, data: { action: 'facet-checkboxes#toggleLink', turbo: false }, class: 'ms-1') do %>
-        <%= 'Show collections and individual items' %>
+        Show collections and individual items
       <% end %>
     <% end %>
   </div>
