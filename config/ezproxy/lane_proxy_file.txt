@@ -437,7 +437,6 @@ cqpress.sagepub.com
 criticalcare.lwwhealthlibrary.com
 crl.acrl.org
 crln.acrl.org
-cryptoeconomicsystems.pubpub.org
 cshmonographs.org
 cshperspectives.cshlp.org
 cshprotocols.cshlp.org
@@ -446,7 +445,6 @@ currentprotocols.onlinelibrary.wiley.com
 currents.plos.org
 cvi.asm.org
 cvirendovasc.springeropen.com
-cysjournal.ca
 d-nb.info
 d2snwnmzyr8jue.cloudfront.net
 darujps.biomedcentral.com
@@ -935,6 +933,7 @@ journals.aps.org
 journals.asm.org
 journals.athmsi.org
 journals.biologists.com
+journals.bioscientifica.com
 journals.cambridge.org
 journals.co.za
 journals.copmadrid.org
@@ -1311,8 +1310,6 @@ pubs.aip.org
 pubs.ams.org
 pubs.asha.org
 pubs.casi.ca
-pubs.ciphi.ca
-pubs.cnl.ca
 pubs.geoscienceworld.org
 pubs.lib.umn.edu
 pubs.nctm.org
@@ -1375,6 +1372,7 @@ rotunda.upress.virginia.edu
 royalsocietypublishing.org
 rphysap.journaldephysique.org
 rps.mui.ac.ir
+rrid.mitpress.mit.edu
 rrtjournal.biomedcentral.com
 rsaiconnect.onlinelibrary.wiley.com
 rsnz.onlinelibrary.wiley.com
@@ -1817,7 +1815,6 @@ www.chsjournal.org
 www.ciaonet.org
 www.cis.rit.edu
 www.cisejournal.org
-www.cjcmh.com
 www.classiques-garnier.com
 www.clinexprheumatol.org
 www.clinicalcases.eu
@@ -2722,6 +2719,7 @@ www.zerotothree.org
 www.zjujournals.com
 www.zoores.ac.cn
 www150.statcan.gc.ca
+www3.interscience.wiley.com
 wwwn.cdc.gov
 xenetwork.org
 xlink.rsc.org
